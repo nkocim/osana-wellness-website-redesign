@@ -134,6 +134,7 @@ main { overflow: hidden; }
 .header-inner { max-width: 1400px; min-height: 78px; margin: auto; padding: 0 7.2%; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
 .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 9px; color: #152036; text-decoration: none; }
 .brand-icon { display: block; width: 37px; height: 37px; flex: 0 0 auto; object-fit: contain; border-radius: 50%; }
+.brand-full-logo { display: block; width: 178px; max-width: 100%; height: auto; object-fit: contain; }
 .brand-mark { width: 37px; height: 37px; display: grid; place-items: center; border: 1px solid #a7dbba; border-radius: 50%; background: #ecf5eb; color: #168a55; }
 .brand-copy { display: flex; flex-direction: column; gap: 1px; }
 .brand-name { font-family: Georgia, 'Times New Roman', serif; font-size: 25px; font-weight: 600; letter-spacing: -.065em; line-height: .95; }
@@ -352,7 +353,10 @@ main { overflow: hidden; }
 .popularity-row > strong { color: #34483a; font-size: 9px; text-align: right; }
 .admin-empty { min-height: 96px; display: flex; align-items: center; justify-content: center; gap: 9px; border-top: 1px solid #edf0ea; color: #78847d; font-size: 9px; }
 .admin-empty svg { color: #569168; }
-.contact-section { display: grid; grid-template-columns: .87fr .76fr; gap: 12%; background: #f3f1ea; }
+.contact-section { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(280px, .85fr); grid-template-areas: 'intro note' 'map map'; gap: 42px clamp(32px, 7vw, 88px); background: #f3f1ea; }
+.contact-intro { grid-area: intro; }
+.contact-map { grid-area: map; }
+.contact-form-card { grid-area: note; }
 .contact-intro h2 { margin-top: 25px; font-size: clamp(39px, 4vw, 51px); }
 .contact-intro > p { max-width: 430px; margin: 17px 0 25px; color: #69746e; font-size: 12px; line-height: 1.85; }
 .contact-detail { margin: 16px 0; display: flex; align-items: center; gap: 12px; }
@@ -368,7 +372,7 @@ main { overflow: hidden; }
 .contact-quick-links .whatsapp-link { color: #177746; font-weight: 650; }
 .contact-map { grid-column: 1 / -1; height: 255px; overflow: hidden; border: 1px solid #dfe3da; border-radius: 5px; background: #e9eee6; }
 .contact-map iframe { width: 100%; height: 100%; border: 0; }
-.contact-form-card { align-self: center; padding: 27px; border: 1px solid #e4e5dc; border-radius: 5px; background: #fbfaf7; box-shadow: 0 12px 32px rgb(23 32 56 / 4%); }
+.contact-form-card { align-self: start; padding: 27px; border: 1px solid #e4e5dc; border-radius: 5px; background: #fbfaf7; box-shadow: 0 12px 32px rgb(23 32 56 / 4%); }
 .contact-form-heading { margin-bottom: 20px; display: flex; align-items: center; gap: 11px; }
 .contact-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #e8f2e5; color: #25804d; }
 .contact-form-heading h3 { margin: 0; color: #202a39; font-family: Georgia, 'Times New Roman', serif; font-size: 20px; font-weight: 500; }
@@ -483,6 +487,7 @@ main { overflow: hidden; }
   .topline a { font-size: 8px; }
   .header-inner { gap: 9px; padding-right: 4.5%; padding-left: 4.5%; }
   .brand-icon { width: 33px; height: 33px; }
+  .brand-full-logo { width: 145px; }
   .brand-mark { width: 33px; height: 33px; }
   .brand-name { font-size: 23px; }
   .brand-caption { font-size: 6px; }
@@ -573,7 +578,7 @@ main { overflow: hidden; }
   .admin-filters input, .admin-filters select { max-width: none; flex: 1; min-width: 0; }
   .admin-table { min-width: 690px; }
   .admin-table th, .admin-table td { padding: 9px; }
-  .contact-section { grid-template-columns: 1fr; gap: 28px; }
+  .contact-section { grid-template-columns: 1fr; grid-template-areas: 'intro' 'note' 'map'; gap: 28px; }
   .contact-intro h2 { font-size: 42px; }
   .contact-intro > p { font-size: 11px; }
   .contact-form-card { padding: 18px; }
@@ -746,7 +751,8 @@ main { overflow: hidden; }
   .booking-fields > label { font-size: 9px; }
   .booking-fields input, .booking-fields select { min-height: 42px; padding: 0 9px; font-size: 11px; }
   .booking-time-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .workspace-actions { gap: 10px; }
+  .workspace-header { flex-wrap: wrap; padding-block: 10px; }
+  .workspace-actions { width: 100%; justify-content: flex-end; gap: 10px; }
   .workspace-actions .button { max-width: 156px; min-height: 36px; padding: 0 9px; gap: 5px; font-size: 9px; }
   .workspace-actions .auth-back-link { display: none; }
   .workspace-intro { margin: 36px 0 23px; }

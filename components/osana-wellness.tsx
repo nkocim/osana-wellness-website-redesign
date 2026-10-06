@@ -239,7 +239,7 @@ export function OsanaWellness() {
           <button className="mobile-menu-toggle" type="button" aria-label={mobileNavOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileNavOpen} onClick={() => setMobileNavOpen((open) => !open)}>
             {mobileNavOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
-          <Link href="/auth/login" className="header-account-link">Patient sign in</Link>
+          <Link href="/auth/login" className="header-account-link">Patient/Admin Sign in</Link>
           <button type="button" className="button button-primary header-cta" onClick={() => openBooking()}>
             Book a session <ArrowUpRight size={16} />
           </button>
