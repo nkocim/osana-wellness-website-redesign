@@ -1,22 +1,16 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 
-function getSupabaseConfig() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-
-  if (!url || !key) {
-    throw new Error('Supabase URL and publishable key are required.')
-  }
-
-  return { url, key }
-}
-
 export async function createClient() {
   const cookieStore = await cookies()
-  const { url, key } = getSupabaseConfig()
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
-  return createServerClient(url, key, {
+  if (!supabaseUrl || !supabaseKey) {
+    throw new Error('Supabase public URL and key are required.')
+  }
+
+  return createServerClient(supabaseUrl, supabaseKey, {
     cookieOptions: { secure: process.env.NODE_ENV === 'production' },
     cookies: {
       getAll() {
@@ -33,7 +27,7 @@ export async function createClient() {
   })
 }
 
-export async function getAuthenticatedUser() {
+export async function getSignedInUser() {
   const supabase = await createClient()
   const { data: { user }, error } = await supabase.auth.getUser()
   return { supabase, user: error ? null : user }
@@ -48,4 +42,8 @@ export async function isAdminUser(userId: string) {
     .maybeSingle()
 
   return !error && Boolean(data)
+}
+
+export async function getAuthenticatedAdmin(userId: string) {
+  return isAdminUser(userId)
 }
