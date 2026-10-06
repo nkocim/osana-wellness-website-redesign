@@ -132,8 +132,12 @@ main { overflow: hidden; }
 .topline a { display: inline-flex; align-items: center; gap: 5px; color: #8bd3a6; text-decoration: none; }
 .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid #e9e9e3; background: rgb(251 250 247 / 95%); backdrop-filter: blur(16px); }
 .header-inner { max-width: 1400px; min-height: 78px; margin: auto; padding: 0 7.2%; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
-.brand { display: inline-flex; flex: 0 0 auto; align-items: center; text-decoration: none; }
+.brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 9px; color: #152036; text-decoration: none; }
 .brand-logo { display: block; width: 188px; height: auto; border-radius: 2px; }
+.brand-mark { width: 37px; height: 37px; display: grid; place-items: center; border: 1px solid #a7dbba; border-radius: 50%; background: #ecf5eb; color: #168a55; }
+.brand-copy { display: flex; flex-direction: column; gap: 1px; }
+.brand-name { font-family: Georgia, 'Times New Roman', serif; font-size: 25px; font-weight: 600; letter-spacing: -.065em; line-height: .95; }
+.brand-caption { color: #697168; font-size: 7px; font-weight: 700; letter-spacing: .12em; }
 .desktop-nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 30px); }
 .desktop-nav a, .mobile-nav a { color: #4f5962; font-size: 12px; font-weight: 500; text-decoration: none; transition: color .18s ease; white-space: nowrap; }
 .desktop-nav a:hover, .desktop-nav .active-link { color: #168a55; }
@@ -383,6 +387,8 @@ main { overflow: hidden; }
 .site-footer { padding: 45px 7.2% 17px; background: #101629; color: #d2d9d8; }
 .footer-main { max-width: 1240px; margin: auto; padding-bottom: 35px; display: grid; grid-template-columns: 1.35fr .7fr .95fr .9fr; gap: 7%; }
 .site-footer .brand { color: #f7f5ee; }
+.site-footer .brand-caption { color: #9ca9a3; }
+.site-footer .brand-mark { border-color: #426f54; background: #1c322d; color: #91d5a7; }
 .footer-brand-column > p { max-width: 220px; margin: 14px 0; color: #aab5b4; font-size: 10px; line-height: 1.7; }
 .footer-external { display: inline-flex; align-items: center; gap: 6px; color: #93d2a4; font-size: 9px; text-decoration: none; }
 .footer-link-column { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
@@ -477,6 +483,9 @@ main { overflow: hidden; }
   .topline a { font-size: 8px; }
   .header-inner { gap: 9px; padding-right: 4.5%; padding-left: 4.5%; }
   .brand-logo { width: 148px; }
+  .brand-mark { width: 33px; height: 33px; }
+  .brand-name { font-size: 23px; }
+  .brand-caption { font-size: 6px; }
   .header-cta { min-height: 35px; padding: 0 10px; gap: 5px; font-size: 9px; }
   .mobile-menu-toggle { width: 35px; height: 35px; }
   .mobile-nav { padding-right: 5%; padding-left: 5%; }
@@ -667,6 +676,7 @@ main { overflow: hidden; }
 .booking-receipt > strong { color: #26352d; font-size: 11px; font-weight: 600; }
 .workspace-shell { padding-bottom: 66px; }
 .workspace-header { min-height: 82px; }
+.workspace-header .brand-caption { font-size: 8px; }
 
 .workspace-actions { gap: 19px; }
 .workspace-actions .button { min-height: 38px; font-size: 10px; }
