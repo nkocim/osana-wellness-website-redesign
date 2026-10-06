@@ -2,8 +2,9 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { OsanaLogo } from '@/components/osana-logo'
 import { useState, type FormEvent } from 'react'
-import { ArrowLeft, ArrowRight, CalendarDays, Check, Leaf, LoaderCircle, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarDays, Check, LoaderCircle, ShieldCheck } from 'lucide-react'
 import { bookingServices, bookingTimes, formatAppointmentDate, southAfricaToday } from '@/lib/booking-options'
 import { createClient } from '@/lib/supabase/client'
 
@@ -88,7 +89,7 @@ export function BookingForm({ userId, email, fullName, initialService = '' }: Bo
 
   return (
     <main className="booking-shell">
-      <header className="auth-header"><Link href="/" className="brand" aria-label="Osana Wellness home"><span className="brand-mark"><Leaf size={19} /></span><span className="brand-copy"><span className="brand-name">osana</span><span className="brand-caption">PSYCHOLOGICAL & WELLNESS CENTRE</span></span></Link><Link className="auth-back-link" href="/dashboard"><ArrowLeft size={15} /> My appointments</Link></header>
+      <header className="auth-header"><Link href="/" className="brand" aria-label="Osana Wellness home"><OsanaLogo /></Link><Link className="auth-back-link" href="/dashboard"><ArrowLeft size={15} /> My appointments</Link></header>
       <div className="booking-page-intro"><span className="auth-eyebrow"><span className="eyebrow-dot" /> A PLACE TO BEGIN</span><h1>Request an <em>appointment.</em></h1><p>Share only the details Osana needs to arrange a first conversation. You can discuss anything personal directly with your practitioner.</p></div>
       <form className="booking-panel booking-request-form" onSubmit={submit}>
         <div className="booking-panel-head"><span className="booking-panel-icon"><CalendarDays size={20} /></span><div><span className="mini-label">APPOINTMENT REQUEST</span><h2>A time that works for you.</h2></div></div>

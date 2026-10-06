@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { OsanaLogo } from '@/components/osana-logo'
 import { useState, type FormEvent } from 'react'
 import { ArrowLeft, ArrowRight, Check, Leaf, LoaderCircle, ShieldCheck } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
@@ -116,8 +117,7 @@ export function AuthForm({ mode, nextPath, errorMessage }: AuthFormProps) {
     <main className="auth-shell">
       <header className="auth-header">
         <Link href="/" className="brand" aria-label="Osana Wellness home">
-          <span className="brand-mark"><Leaf size={19} strokeWidth={1.7} /></span>
-          <span className="brand-copy"><span className="brand-name">osana</span><span className="brand-caption">PSYCHOLOGICAL & WELLNESS CENTRE</span></span>
+          <OsanaLogo />
         </Link>
         <Link className="auth-back-link" href="/"><ArrowLeft size={15} /> Back to Osana</Link>
       </header>

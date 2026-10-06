@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Fragment, useMemo, useState, type FormEvent } from 'react'
+import { OsanaLogo } from '@/components/osana-logo'
 import {
   ArrowDownRight,
   ArrowRight,
@@ -111,11 +112,7 @@ function formatDate(date: string) {
 function BrandMark() {
   return (
     <a href="#home" className="brand" aria-label="Osana Wellness home">
-      <span className="brand-mark" aria-hidden="true"><Leaf size={19} strokeWidth={1.7} /></span>
-      <span className="brand-copy">
-        <span className="brand-name">osana</span>
-        <span className="brand-caption">PSYCHOLOGICAL & WELLNESS CENTRE</span>
-      </span>
+      <OsanaLogo />
     </a>
   )
 }
