@@ -1,18 +1,12 @@
-import { createBrowserClient } from '@supabase/ssr'
-import type { SupabaseClient } from '@supabase/supabase-js'
+'use client'
 
-let browserClient: SupabaseClient | undefined
+import { createBrowserClient } from '@supabase/ssr'
 
 export function createClient() {
-  if (!browserClient) {
-    browserClient = createBrowserClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      { cookieOptions: { secure: process.env.NODE_ENV === 'production' } },
-    )
-  }
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
-  return browserClient
+  if (!url || !key) throw new Error('Supabase is not configured for this project.')
+
+  return createBrowserClient(url, key)
 }
-
-export type { SupabaseClient }

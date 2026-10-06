@@ -1,6 +1,8 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { Fragment, useMemo, useState, type FormEvent } from 'react'
 import {
   ArrowDownRight,
@@ -79,8 +81,8 @@ const timeSlots = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00']
 const navItems = [
   ['About Us', '#about'],
   ['Services', '#services'],
-  ['Book Appointment', '#book'],
-  ['Patient Dashboard', '#patient-dashboard'],
+  ['Book Appointment', '/book'],
+  ['Patient Dashboard', '/dashboard'],
   ['Blog', '#journal'],
   ['Contact', '#contact'],
 ]
@@ -123,12 +125,13 @@ function DemoNotice() {
   return (
     <div className="demo-notice" role="note">
       <ShieldCheck size={17} aria-hidden="true" />
-      <p><strong>Preview only.</strong> Please use sample details, not personal or health information. This experience does not save data securely, send messages, or contact the Osana team.</p>
+      <p><strong>Your privacy matters.</strong> Use the secure patient space for appointment requests. This website contact preview does not transmit or save messages; please contact Osana directly for assistance.</p>
     </div>
   )
 }
 
 export function OsanaWellness() {
+  const router = useRouter()
   const [bookingOpen, setBookingOpen] = useState(false)
   const [bookingService, setBookingService] = useState('')
   const [bookingDate, setBookingDate] = useState('')
@@ -161,11 +164,8 @@ export function OsanaWellness() {
   const maxServiceCount = Math.max(1, ...servicePopularity.map((service) => service.count))
 
   function openBooking(service = '') {
-    setBookingService(service)
-    setBookingDate('')
-    setBookingError('')
-    setBookingComplete(null)
-    setBookingOpen(true)
+    const query = service ? `?service=${encodeURIComponent(service)}` : ''
+    window.location.assign(`/book${query}`)
     setMobileNavOpen(false)
   }
 
@@ -240,6 +240,7 @@ export function OsanaWellness() {
           <button className="mobile-menu-toggle" type="button" aria-label={mobileNavOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileNavOpen} onClick={() => setMobileNavOpen((open) => !open)}>
             {mobileNavOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
+          <Link href="/auth/login" className="header-account-link">Patient sign in</Link>
           <button type="button" className="button button-primary header-cta" onClick={() => openBooking()}>
             Book a session <ArrowUpRight size={16} />
           </button>
@@ -279,7 +280,7 @@ export function OsanaWellness() {
       </div>
 
       <section className="intro-section section-pad" id="about" aria-labelledby="about-heading">
-        <div className="section-label"><span>01</span><span className="label-line" /> A GOOD PLACE TO BEGIN</div>
+        <div className="section-label"><span className="label-line" /> A GOOD PLACE TO BEGIN</div>
         <div className="intro-grid">
           <div><h2 id="about-heading">You don&apos;t have to <span>figure it all out</span> on your own.</h2></div>
           <div className="intro-copy"><p>Asking for support can be a big first step. At Osana, we meet you with warmth, careful listening and a belief that wellbeing looks different for everyone.</p><p>There&apos;s no perfect way to begin. Just a conversation, at a pace that feels comfortable for you.</p><a className="text-link" href="#contact">Get to know Osana <ArrowRight size={16} /></a></div>
@@ -292,7 +293,7 @@ export function OsanaWellness() {
       </section>
 
       <section className="services-section section-pad" id="services" aria-labelledby="services-heading">
-        <div className="section-label section-label-light"><span>02</span><span className="label-line" /> CARE THAT MEETS YOU HERE</div>
+        <div className="section-label section-label-light"><span className="label-line" /> CARE THAT MEETS YOU HERE</div>
         <div className="services-heading-row"><div><h2 id="services-heading">Support for the <em>whole you.</em></h2><p>Explore the kinds of care we offer. Not sure where to start? We can help you find your fit.</p></div><button type="button" className="button button-outline-light" onClick={() => openBooking()}>Let&apos;s talk it through <ArrowUpRight size={16} /></button></div>
         <div className="services-grid">
           {services.map((service, index) => {
@@ -308,7 +309,7 @@ export function OsanaWellness() {
       </section>
 
       <section className="approach-section section-pad" aria-labelledby="approach-heading">
-        <div className="approach-intro"><div className="section-label"><span>03</span><span className="label-line" /> TAKING THE FIRST STEP</div><h2 id="approach-heading">It starts with a <em>conversation.</em></h2><p>You don&apos;t need to have the right words. We&apos;ll take it from there, together.</p></div>
+        <div className="approach-intro"><div className="section-label"><span className="label-line" /> TAKING THE FIRST STEP</div><h2 id="approach-heading">It starts with a <em>conversation.</em></h2><p>You don&apos;t need to have the right words. We&apos;ll take it from there, together.</p></div>
         <div className="steps-list">
           <article className="step-item"><span className="step-count">01</span><div><h3>Choose a time that works</h3><p>Tell us a little about what you&apos;re looking for and how you&apos;d like to meet.</p></div><CalendarDays size={21} /></article>
           <article className="step-item"><span className="step-count">02</span><div><h3>We&apos;ll be in touch</h3><p>Our team can help confirm your appointment and answer your questions.</p></div><MessageCircle size={21} /></article>
@@ -322,8 +323,8 @@ export function OsanaWellness() {
         <span className="banner-flower" aria-hidden="true"><Sprout size={112} strokeWidth={0.8} /></span>
       </section>
 
-      <section className="dashboard-section section-pad" id="patient-dashboard" aria-labelledby="patient-heading">
-        <div className="section-label"><span>04</span><span className="label-line" /> YOUR SPACE, AT A GLANCE</div>
+      <section className="dashboard-section section-pad" id="patient-dashboard" aria-labelledby="patient-heading" hidden>
+        <div className="section-label"><span className="label-line" /> YOUR SPACE, AT A GLANCE</div>
         <div className="dashboard-heading-row"><div><h2 id="patient-heading">Your care, <em>in one place.</em></h2><p>A first look at the patient space for appointments and next steps.</p></div><span className="preview-pill"><span /> Preview workspace</span></div>
         <DemoNotice />
         <div className="dashboard-preview">
@@ -335,7 +336,7 @@ export function OsanaWellness() {
       </section>
 
       <section className="journal-section section-pad" id="journal" aria-labelledby="journal-heading">
-        <div className="section-label"><span>05</span><span className="label-line" /> NOTES FOR THE JOURNEY</div>
+        <div className="section-label"><span className="label-line" /> NOTES FOR THE JOURNEY</div>
         <div className="journal-heading-row"><div><h2 id="journal-heading">A few thoughts on <em>feeling well.</em></h2><p>Gentle reminders and practical ideas for everyday wellbeing.</p></div><span className="journal-note">A quiet corner of the internet</span></div>
         <div className="journal-grid">
           <article className="journal-card journal-feature"><div className="journal-art art-leaf"><span className="art-circle"><Sprout size={46} strokeWidth={1.2} /></span><span className="article-category">WELLBEING</span></div><div className="journal-body"><span className="article-meta">5 MIN READ <span /> MAKING SPACE</span><h3>What if rest didn&apos;t have to be earned?</h3><p>A gentle reminder that pausing can be a part of moving forward, too.</p><a href="#contact" className="card-link">Read the reflection <ArrowRight size={15} /></a></div></article>
@@ -344,8 +345,8 @@ export function OsanaWellness() {
         </div>
       </section>
 
-      <section className="admin-section section-pad" id="admin-dashboard" aria-labelledby="admin-heading">
-        <div className="admin-heading-row"><div><div className="section-label"><span>06</span><span className="label-line" /> TEAM WORKSPACE CONCEPT</div><h2 id="admin-heading">A clearer view of <em>every next step.</em></h2></div><span className="preview-pill"><span /> Non-secure prototype</span></div>
+      <section className="admin-section section-pad" id="admin-dashboard" aria-labelledby="admin-heading" hidden>
+        <div className="admin-heading-row"><div><div className="section-label"><span className="label-line" /> TEAM WORKSPACE CONCEPT</div><h2 id="admin-heading">A clearer view of <em>every next step.</em></h2></div><span className="preview-pill"><span /> Non-secure prototype</span></div>
         <DemoNotice />
         <div className="admin-dashboard">
           <div className="admin-topbar"><div><span className="mini-label">OSANA · TEAM VIEW</span><h3>Appointment overview</h3></div><span className="today-label"><CalendarDays size={15} /> Live preview</span></div>
@@ -357,12 +358,12 @@ export function OsanaWellness() {
       </section>
 
       <section className="contact-section section-pad" id="contact" aria-labelledby="contact-heading">
-        <div className="contact-intro"><div className="section-label"><span>07</span><span className="label-line" /> WE&apos;RE HERE WHEN YOU&apos;RE READY</div><h2 id="contact-heading">Start with <em>hello.</em></h2><p>Questions about finding the right kind of support? Call, email or message Osana directly, or request a session and find a place to begin.</p><div className="contact-detail"><span><Clock3 size={17} /></span><div><strong>Office hours</strong><small>Mon–Fri · 09:00–18:00<br />Sat · 10:00–16:00 · Sun · Closed</small></div></div><div className="contact-detail"><span><MapPin size={17} /></span><div><strong>The Pink House, ERF 397</strong><small>Park Drive, Lusikisiki, behind Ingquza Hill Municipality</small></div></div><div className="contact-quick-links"><a href="tel:+27656846304"><Phone size={15} /> +27 (0)65 684 6304</a><a href="mailto:info@osanawellness.co.za"><MessageCircle size={15} /> info@osanawellness.co.za</a><a className="whatsapp-link" href="https://wa.me/27656846304?text=Hello%20Osana%2C%20I%27d%20like%20to%20ask%20about%20support." target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp Osana <ArrowUpRight size={13} /></a></div><a href="https://www.osanawellness.co.za" target="_blank" rel="noreferrer" className="text-link">Visit osanawellness.co.za <ArrowUpRight size={15} /></a></div>
+        <div className="contact-intro"><div className="section-label"><span className="label-line" /> WE&apos;RE HERE WHEN YOU&apos;RE READY</div><h2 id="contact-heading">Start with <em>hello.</em></h2><p>Questions about finding the right kind of support? Call, email or message Osana directly, or request a session and find a place to begin.</p><div className="contact-detail"><span><Clock3 size={17} /></span><div><strong>Office hours</strong><small>Mon–Fri · 09:00–18:00<br />Sat · 10:00–16:00 · Sun · Closed</small></div></div><div className="contact-detail"><span><MapPin size={17} /></span><div><strong>The Pink House, ERF 397</strong><small>Park Drive, Lusikisiki, behind Ingquza Hill Municipality</small></div></div><div className="contact-quick-links"><a href="tel:+27656846304"><Phone size={15} /> +27 (0)65 684 6304</a><a href="mailto:info@osanawellness.co.za"><MessageCircle size={15} /> info@osanawellness.co.za</a><a className="whatsapp-link" href="https://wa.me/27656846304?text=Hello%20Osana%2C%20I%27d%20like%20to%20ask%20about%20support." target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp Osana <ArrowUpRight size={13} /></a></div><a href="https://www.osanawellness.co.za" target="_blank" rel="noreferrer" className="text-link">Visit osanawellness.co.za <ArrowUpRight size={15} /></a></div>
         <div className="contact-map"><iframe title="Google Maps location for Osana Wellness in Lusikisiki" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=The%20Pink%20House%20ERF%20397%20Park%20Drive%20Lusikisiki%20South%20Africa&z=15&output=embed" /></div>
         <div className="contact-form-card"><div className="contact-form-heading"><span className="contact-icon"><MessageCircle size={19} /></span><div><h3>Send us a note</h3><p>A low-pressure first hello.</p></div></div>{contactPreview ? <div className="contact-feedback" role="status"><span className="feedback-check"><Check size={18} /></span><strong>Thanks for stopping by.</strong><p>This preview doesn&apos;t send messages. Please use the official Osana website to contact the team.</p><a href="https://www.osanawellness.co.za" target="_blank" rel="noreferrer" className="text-link">Go to Osana&apos;s website <ArrowUpRight size={15} /></a></div> : <form className="contact-form" onSubmit={submitContact}><DemoNotice /><label>Your name<input name="contact-name" type="text" placeholder="How should we address you?" required /></label><label>Email address<input name="contact-email" type="email" placeholder="you@example.com" required /></label><label>What&apos;s on your mind?<textarea name="contact-message" placeholder="Share only what you feel comfortable sharing." rows={4} required /></label><button className="button button-primary" type="submit">Preview this message <ArrowRight size={16} /></button></form>}</div>
       </section>
 
-      <footer className="site-footer"><div className="footer-main"><div className="footer-brand-column"><BrandMark /><p>Thoughtful psychological and wellness support, for wherever life finds you.</p><a href="https://www.osanawellness.co.za" target="_blank" rel="noreferrer" className="footer-external">Official website <ArrowUpRight size={14} /></a></div><div className="footer-link-column"><span>EXPLORE</span><a href="#about">About Osana</a><a href="#services">Our services</a><a href="#journal">Wellbeing notes</a></div><div className="footer-link-column"><span>YOUR NEXT STEP</span><button type="button" onClick={() => openBooking()}>Book an appointment</button><a href="#patient-dashboard">Patient dashboard preview</a><a href="#contact">Contact</a></div><div className="footer-note"><span className="footer-leaf"><Leaf size={18} /></span><p>There&apos;s no perfect way to begin. We&apos;ll meet you where you are.</p></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Osana Wellness. Website concept preview.</span><span>In an emergency, contact local emergency services.</span></div></footer>
+      <footer className="site-footer"><div className="footer-main"><div className="footer-brand-column"><BrandMark /><p>Thoughtful psychological and wellness support, for wherever life finds you.</p><a href="https://www.osanawellness.co.za" target="_blank" rel="noreferrer" className="footer-external">Official website <ArrowUpRight size={14} /></a></div><div className="footer-link-column"><span>EXPLORE</span><a href="#about">About Osana</a><a href="#services">Our services</a><a href="#journal">Wellbeing notes</a></div><div className="footer-link-column"><span>YOUR NEXT STEP</span><button type="button" onClick={() => openBooking()}>Book an appointment</button><a href="/dashboard">Patient dashboard</a><a href="#contact">Contact</a></div><div className="footer-note"><span className="footer-leaf"><Leaf size={18} /></span><p>There&apos;s no perfect way to begin. We&apos;ll meet you where you are.</p></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Osana Wellness. A softer place to begin.</span><span>In an emergency, contact local emergency services.</span></div></footer>
 
       {bookingOpen && <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setBookingOpen(false) }}>
         <section className="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" onKeyDown={(event) => { if (event.key === 'Escape') { setBookingOpen(false); return } if (event.key === 'Tab') { const focusable = event.currentTarget.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]'); const first = focusable[0]; const last = focusable[focusable.length - 1]; if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus() } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus() } } }}>
