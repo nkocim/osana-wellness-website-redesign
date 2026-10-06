@@ -765,3 +765,5 @@ main { overflow: hidden; }
   .admin-live-stats { padding: 10px 0 18px; }
   .admin-live-stats article > span { font-size: 8px; }
 }
+.contact-direct-copy { margin: 22px 0 18px; color: #6d7772; font-size: 11px; line-height: 1.8; }
+.contact-direct-link { width: 100%; }

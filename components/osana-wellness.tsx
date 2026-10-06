@@ -2,7 +2,6 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { Fragment, useMemo, useState, type FormEvent } from 'react'
 import {
   ArrowDownRight,
@@ -131,7 +130,6 @@ function DemoNotice() {
 }
 
 export function OsanaWellness() {
-  const router = useRouter()
   const [bookingOpen, setBookingOpen] = useState(false)
   const [bookingService, setBookingService] = useState('')
   const [bookingDate, setBookingDate] = useState('')
@@ -139,7 +137,6 @@ export function OsanaWellness() {
   const [bookingComplete, setBookingComplete] = useState<Appointment | null>(null)
   const [appointments, setAppointments] = useState<Appointment[]>([])
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
-  const [contactPreview, setContactPreview] = useState(false)
   const [adminQuery, setAdminQuery] = useState('')
   const [adminDate, setAdminDate] = useState('')
   const [statusFilter, setStatusFilter] = useState('All statuses')
@@ -220,11 +217,6 @@ export function OsanaWellness() {
     setBookingError('')
     setAppointments((current) => [...current, draft])
     setBookingComplete(draft)
-  }
-
-  function submitContact(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setContactPreview(true)
   }
 
   return (
@@ -360,7 +352,7 @@ export function OsanaWellness() {
       <section className="contact-section section-pad" id="contact" aria-labelledby="contact-heading">
         <div className="contact-intro"><div className="section-label"><span className="label-line" /> WE&apos;RE HERE WHEN YOU&apos;RE READY</div><h2 id="contact-heading">Start with <em>hello.</em></h2><p>Questions about finding the right kind of support? Call, email or message Osana directly, or request a session and find a place to begin.</p><div className="contact-detail"><span><Clock3 size={17} /></span><div><strong>Office hours</strong><small>Mon–Fri · 09:00–18:00<br />Sat · 10:00–16:00 · Sun · Closed</small></div></div><div className="contact-detail"><span><MapPin size={17} /></span><div><strong>The Pink House, ERF 397</strong><small>Park Drive, Lusikisiki, behind Ingquza Hill Municipality</small></div></div><div className="contact-quick-links"><a href="tel:+27656846304"><Phone size={15} /> +27 (0)65 684 6304</a><a href="mailto:info@osanawellness.co.za"><MessageCircle size={15} /> info@osanawellness.co.za</a><a className="whatsapp-link" href="https://wa.me/27656846304?text=Hello%20Osana%2C%20I%27d%20like%20to%20ask%20about%20support." target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp Osana <ArrowUpRight size={13} /></a></div><a href="https://www.osanawellness.co.za" target="_blank" rel="noreferrer" className="text-link">Visit osanawellness.co.za <ArrowUpRight size={15} /></a></div>
         <div className="contact-map"><iframe title="Google Maps location for Osana Wellness in Lusikisiki" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=The%20Pink%20House%20ERF%20397%20Park%20Drive%20Lusikisiki%20South%20Africa&z=15&output=embed" /></div>
-        <div className="contact-form-card"><div className="contact-form-heading"><span className="contact-icon"><MessageCircle size={19} /></span><div><h3>Send us a note</h3><p>A low-pressure first hello.</p></div></div>{contactPreview ? <div className="contact-feedback" role="status"><span className="feedback-check"><Check size={18} /></span><strong>Thanks for stopping by.</strong><p>This preview doesn&apos;t send messages. Please use the official Osana website to contact the team.</p><a href="https://www.osanawellness.co.za" target="_blank" rel="noreferrer" className="text-link">Go to Osana&apos;s website <ArrowUpRight size={15} /></a></div> : <form className="contact-form" onSubmit={submitContact}><DemoNotice /><label>Your name<input name="contact-name" type="text" placeholder="How should we address you?" required /></label><label>Email address<input name="contact-email" type="email" placeholder="you@example.com" required /></label><label>What&apos;s on your mind?<textarea name="contact-message" placeholder="Share only what you feel comfortable sharing." rows={4} required /></label><button className="button button-primary" type="submit">Preview this message <ArrowRight size={16} /></button></form>}</div>
+        <div className="contact-form-card"><div className="contact-form-heading"><span className="contact-icon"><MessageCircle size={19} /></span><div><h3>Send us a note</h3><p>A low-pressure first hello.</p></div></div><p className="contact-direct-copy">Contact the Osana team directly by email. Your message will open in your own email app and won&apos;t be stored on this website.</p><a className="button button-primary contact-direct-link" href="mailto:info@osanawellness.co.za">Email Osana <ArrowRight size={16} /></a></div>
       </section>
 
       <footer className="site-footer"><div className="footer-main"><div className="footer-brand-column"><BrandMark /><p>Thoughtful psychological and wellness support, for wherever life finds you.</p><a href="https://www.osanawellness.co.za" target="_blank" rel="noreferrer" className="footer-external">Official website <ArrowUpRight size={14} /></a></div><div className="footer-link-column"><span>EXPLORE</span><a href="#about">About Osana</a><a href="#services">Our services</a><a href="#journal">Wellbeing notes</a></div><div className="footer-link-column"><span>YOUR NEXT STEP</span><button type="button" onClick={() => openBooking()}>Book an appointment</button><a href="/dashboard">Patient dashboard</a><a href="#contact">Contact</a></div><div className="footer-note"><span className="footer-leaf"><Leaf size={18} /></span><p>There&apos;s no perfect way to begin. We&apos;ll meet you where you are.</p></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Osana Wellness. A softer place to begin.</span><span>In an emergency, contact local emergency services.</span></div></footer>
