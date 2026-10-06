@@ -133,7 +133,7 @@ main { overflow: hidden; }
 .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid #e9e9e3; background: rgb(251 250 247 / 95%); backdrop-filter: blur(16px); }
 .header-inner { max-width: 1400px; min-height: 78px; margin: auto; padding: 0 7.2%; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
 .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 9px; color: #152036; text-decoration: none; }
-.brand-logo { display: block; width: 188px; height: auto; border-radius: 2px; }
+.brand-icon { display: block; width: 37px; height: 37px; flex: 0 0 auto; object-fit: contain; border-radius: 50%; }
 .brand-mark { width: 37px; height: 37px; display: grid; place-items: center; border: 1px solid #a7dbba; border-radius: 50%; background: #ecf5eb; color: #168a55; }
 .brand-copy { display: flex; flex-direction: column; gap: 1px; }
 .brand-name { font-family: Georgia, 'Times New Roman', serif; font-size: 25px; font-weight: 600; letter-spacing: -.065em; line-height: .95; }
@@ -482,7 +482,7 @@ main { overflow: hidden; }
   .topline { min-height: 30px; font-size: 8px; }
   .topline a { font-size: 8px; }
   .header-inner { gap: 9px; padding-right: 4.5%; padding-left: 4.5%; }
-  .brand-logo { width: 148px; }
+  .brand-icon { width: 33px; height: 33px; }
   .brand-mark { width: 33px; height: 33px; }
   .brand-name { font-size: 23px; }
   .brand-caption { font-size: 6px; }
